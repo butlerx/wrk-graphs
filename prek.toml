@@ -36,7 +36,9 @@ hooks = [{ id = "fmt" }, { id = "clippy", args = ["--all-targets", "--all-featur
 repo  = "local"
 hooks = [
   # yew-fmt also formats html! macro bodies, so it runs after rustfmt.
-  { id = "yew-fmt", name = "yew-fmt", language = "system", entry = "yew-fmt", types = ["rust"] }
+  # require_serial: like rustfmt it also rewrites the modules a file declares, so
+  # parallel batches can write the same file at once and truncate it.
+  { id = "yew-fmt", name = "yew-fmt", language = "system", entry = "yew-fmt", types = ["rust"], require_serial = true }
 ]
 
 [[repos]]
