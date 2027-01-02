@@ -1,4 +1,5 @@
 use serde::{Deserialize, Serialize};
+use std::str::FromStr;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PercentileBucket {
@@ -6,9 +7,10 @@ pub struct PercentileBucket {
     pub percentile: f64,
 }
 
-impl TryFrom<&str> for PercentileBucket {
-    type Error = String;
-    fn try_from(line: &str) -> Result<Self, Self::Error> {
+impl FromStr for PercentileBucket {
+    type Err = String;
+
+    fn from_str(line: &str) -> Result<Self, Self::Err> {
         let parts: Vec<&str> = line.split_whitespace().collect();
         let value = parts
             .first()
@@ -42,7 +44,7 @@ mod tests {
     fn test_parse_percentile_spectrum() {
         let percentiles = SAMPLE_SPECTRUM
             .lines()
-            .filter_map(|l| PercentileBucket::try_from(l).ok())
+            .filter_map(|line| line.parse().ok())
             .collect::<Vec<PercentileBucket>>();
 
         // Test first bucket

@@ -69,13 +69,7 @@ impl From<&str> for WrkMetrics {
                     .iter()
                     .skip(start_idx + 2)
                     .take_while(|l| !l.starts_with("#["))
-                    .filter_map(|l| {
-                        if l.is_empty() {
-                            None
-                        } else {
-                            PercentileBucket::try_from(*l).ok()
-                        }
-                    })
+                    .filter_map(|line| line.parse::<PercentileBucket>().ok())
                     .collect()
             });
 
